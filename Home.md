@@ -90,12 +90,16 @@ query="give me an infrared weather image of taiwan"
 </pre>
 We get a colored ASCII rendering of the infrared satellite image of Taiwan on the terminal:
 <img width="1000" height="360" alt="infrared_taiwan" src="https://github.com/user-attachments/assets/56ef34a4-434f-440c-b7c1-737f8d4ee9db" />
-If the LLM is browser-based and the MCP server is deployed for such a runtime environment through the --ui_mode browser, then the tool outputs:
+If the LLM is browser-based and the MCP server is deployed for such a runtime environment through the --ui_mode browser, then the tool outputs a based64 encoded image string of:
 
 
 
 ![O-C0042-002 (2)](https://github.com/user-attachments/assets/1dc605df-284d-4585-917c-eaa849e5f075)
 
-
+Note the digits in the ASCII rendering measure the 'whiteness' of the image. The higher the number, the cloudier the area.
+<pre>
+query="give me a visible light weather image of taiwan"
+</pre>
+The chosen tool returns runtime environment compatible rendering of the image:
 
 <img width="1000" height="360" alt="visible_taiwan" src="https://github.com/user-attachments/assets/5adaf8ec-1735-47a4-8e1b-bcd1a0a83d3e" />
