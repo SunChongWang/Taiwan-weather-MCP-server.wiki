@@ -68,7 +68,7 @@ The tool selected by the agent returns:
 <pre>
 query="give me a 1-week weather forecast of tainan"
 </pre>
-The selected tools output:
+The selected tool outputs:
 <pre>
 ```text
 
