@@ -22,12 +22,16 @@ from langchain.agents import AgentType, initialize_agent
 
 llm = ChatOllama(model="qwen3:14b") # or other LLMs
 
+# load the MCP tools
 client = MultiServerMCPClient(Config) 
 tools = asyncio.run(client.get_tools())
 
+# create an react agent that have access to the MCP tools
 agent = initialize_agent(
     tools, llm, agent=AgentType.STRUCTURED_CHAT_ZERO_SHOT_REACT_DESCRIPTION, verbose=True
 )
 
-response = asyncio.run(agent.ainvoke("what's the current weather in Taipei?"))
+# user query
+query = "what's the current weather in Taipei?"
+response = asyncio.run(agent.ainvoke(query))
 </pre>
