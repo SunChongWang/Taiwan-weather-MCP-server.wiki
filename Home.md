@@ -49,6 +49,10 @@ minimum temperature: 27 C
 ```
 </pre>
 <pre>
+query="give me a 3-day weather forecast of taichung"
+</pre>
+The tool selected by the agent returns:
+<pre>
 ```text
 
 臺中市
@@ -61,6 +65,10 @@ minimum temperature: 27 C
 2025-08-07  [29, 26] C     [90, 86] %           [3, 2]        [20, 10] %
 ```
 </pre>
+<pre>
+query="give me a 1-week weather forecast of tainan"
+</pre>
+The selected tools output:
 <pre>
 ```text
 
