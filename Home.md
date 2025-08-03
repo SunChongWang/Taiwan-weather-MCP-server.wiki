@@ -5,14 +5,14 @@ The server retrieves and transforms the raw weather data from the CWA to the age
 Config = {
         "cwa": {
                  "command": "python",
-                 "args": ["your local file directory/server.py","--ui_mode","terminal"],
+                 "args": ["your_local_file_directory/server.py","--ui_mode","terminal"],
                  "transport": "stdio",
                  "env": {
-                    "CWA_API_KEY": "your cwa api key"
+                    "CWA_API_KEY": "your_cwa_api_key"
                  }
         }
 }</pre>
-where "your local file directory" contains the source files, and "your cwa api key" is the api key which can be applied from the CWA website for free. 
+where "your_local_file_directory" is the directory containing the downloaded source files, and "your_cwa_api_key" is the api key which can be obtained for free with a CWA account (https://opendata.cwa.gov.tw/userLogin). 
 ## Usage
 import asyncio
 from langchain_community.chat_models import ChatOllama
