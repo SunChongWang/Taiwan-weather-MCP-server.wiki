@@ -8,10 +8,11 @@ Config = {
                  "args": ["your local file directory/server.py","--ui_mode","terminal"],
                  "transport": "stdio",
                  "env": {
-                    "CWA_API_KEY": <your cwa api key>
+                    "CWA_API_KEY": "your cwa api key"
                  }
         }
 }</pre>
+where "your local file directory" contains the source files, and "your cwa api key" is the api key which can be applied from the CWA website for free. 
 ## Usage
 import asyncio
 from langchain_community.chat_models import ChatOllama
