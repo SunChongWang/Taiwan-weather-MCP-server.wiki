@@ -85,6 +85,6 @@ The selected tool outputs:
 2025-08-09     29       30       27              86             3            nan           8
 ```
 </pre>
-<img width="1026" height="342" alt="infrared_taiwan" src="https://github.com/user-attachments/assets/56ef34a4-434f-440c-b7c1-737f8d4ee9db" />
+<img width="1000" height="350" alt="infrared_taiwan" src="https://github.com/user-attachments/assets/56ef34a4-434f-440c-b7c1-737f8d4ee9db" />
 
-<img width="1026" height="340" alt="visible_taiwan" src="https://github.com/user-attachments/assets/5adaf8ec-1735-47a4-8e1b-bcd1a0a83d3e" />
+<img width="1000" height="350" alt="visible_taiwan" src="https://github.com/user-attachments/assets/5adaf8ec-1735-47a4-8e1b-bcd1a0a83d3e" />
