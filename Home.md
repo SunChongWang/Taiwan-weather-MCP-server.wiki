@@ -103,3 +103,11 @@ query="give me a visible light weather image of taiwan"
 The chosen tool returns runtime environment compatible rendering of the image:
 
 <img width="1000" height="360" alt="visible_taiwan" src="https://github.com/user-attachments/assets/5adaf8ec-1735-47a4-8e1b-bcd1a0a83d3e" />
+
+or
+
+
+
+![O-C0042-008 (1)](https://github.com/user-attachments/assets/458ecfed-e185-495f-aabf-9e58d3e20690)
+
+
