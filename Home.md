@@ -15,6 +15,7 @@ Config = {
 where "your_local_file_directory" is the directory containing the downloaded source files, and "your_cwa_api_key" is the api key which can be obtained for free with a CWA account (https://opendata.cwa.gov.tw/userLogin). 
 ## Usage
 <pre>
+
 import asyncio
 from langchain_community.chat_models import ChatOllama
 from langchain_mcp_adapters.client import MultiServerMCPClient
@@ -84,3 +85,5 @@ The selected tool outputs:
 2025-08-09     29       30       27              86             3            nan           8
 ```
 </pre>
+
+![Taiwan infrared weather image](d:/Tmp/infrared_taiwan.png)
