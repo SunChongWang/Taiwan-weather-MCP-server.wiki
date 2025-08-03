@@ -20,14 +20,14 @@ from langchain_community.chat_models import ChatOllama
 from langchain_mcp_adapters.client import MultiServerMCPClient
 from langchain.agents import AgentType, initialize_agent
 
-llm = ChatOllama(model="gemma3:27b-it-qat")
+llm = ChatOllama(model="qwen3:14b") # or other LLMs
 
-client = MultiServerMCPClient(Config)
+client = MultiServerMCPClient(Config) 
 tools = asyncio.run(client.get_tools())
 
 agent = initialize_agent(
     tools, llm, agent=AgentType.STRUCTURED_CHAT_ZERO_SHOT_REACT_DESCRIPTION, verbose=True
 )
 
-response = asyncio.run(agent.ainvoke("tell me the current weather in Taipei?"))
-<\pre>
+response = asyncio.run(agent.ainvoke("what's the current weather in Taipei?"))
+</pre>
