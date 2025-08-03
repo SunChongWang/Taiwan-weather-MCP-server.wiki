@@ -35,3 +35,16 @@ agent = initialize_agent(
 query = "what's the current weather in Taipei?"
 response = asyncio.run(agent.ainvoke(query))
 </pre>
+and the tool returns:
+<pre>
+```
+
+location: 臺北市
+weather summary: 陰時多雲短暫陣雨
+probability of precipitation: 40 百分比
+outdoor thermal comfort index: 舒適至悶熱
+maximum temperature: 31 C
+minimum temperature: 27 C
+
+```
+</pre>
