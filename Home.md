@@ -14,6 +14,7 @@ Config = {
 }</pre>
 where "your_local_file_directory" is the directory containing the downloaded source files, and "your_cwa_api_key" is the api key which can be obtained for free with a CWA account (https://opendata.cwa.gov.tw/userLogin). 
 ## Usage
+<pre>
 import asyncio
 from langchain_community.chat_models import ChatOllama
 from langchain_mcp_adapters.client import MultiServerMCPClient
@@ -21,8 +22,7 @@ from langchain.agents import AgentType, initialize_agent
 
 llm = ChatOllama(model="gemma3:27b-it-qat")
 
-client = MultiServerMCPClient(myConfig)
-
+client = MultiServerMCPClient(Config)
 tools = asyncio.run(client.get_tools())
 
 agent = initialize_agent(
@@ -30,4 +30,4 @@ agent = initialize_agent(
 )
 
 response = asyncio.run(agent.ainvoke("tell me the current weather in Taipei?"))
-
+<\pre>
