@@ -1,6 +1,7 @@
 # Taiwan-weather-MCP-server
 The server retrieves and transforms the raw weather data from the CWA to the agent calling the tools. 
 ## Installation
+<pre>
 Config = {
         "cwa": {
                  "command": "python",
@@ -10,7 +11,7 @@ Config = {
                     "CWA_API_KEY": <your cwa api key>
                  }
         }
-}
+}</pre>
 ## Usage
 import asyncio
 from langchain_community.chat_models import ChatOllama
