@@ -188,3 +188,6 @@ Taiwan Weather MCP Server has three tools:
         > If running in 'browser' mode, the output is wrapped in HTML-safe base64-encoded <img> tags for direct rendering in web-based interfaces.
         > The LLM does not need to infer the runtime environment. Instead, it should display the output according to the provided format. The tool ensures the output is pre-formatted for the intended environment.
 
+## System requirements
+
+python=3.13.2, pillow=11.0.0, requests=2.32.3, pandas=2.2.3, matplotlib=3.10.3, tabulate=0.9.0, mcp=1.10.1
