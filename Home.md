@@ -111,3 +111,24 @@ or
 ![O-C0042-008 (1)](https://github.com/user-attachments/assets/458ecfed-e185-495f-aabf-9e58d3e20690)
 
 
+<pre>
+query="give me a radar reflectivity weather image of taiwan"
+</pre>
+The tool selected by a terminal-based LLM returns
+
+<img width="1046" height="720" alt="radar_taiwan" src="https://github.com/user-attachments/assets/4c92a559-a803-4afe-8f50-94f3cfa4050b" />
+
+or 
+
+<img width="3600" height="3600" alt="O-A0058-003 (1)" src="https://github.com/user-attachments/assets/ca1cb5d2-f644-4c95-8633-b4435a861736" />
+
+if the LLM runs in a browser interface.
+
+
+
+
+
+
+
+
+
