@@ -123,10 +123,39 @@ or
 <img width="720" height="600" alt="O-A0058-003 (1)" src="https://github.com/user-attachments/assets/ca1cb5d2-f644-4c95-8633-b4435a861736" />
 
 if the LLM runs in a browser interface.
+CWA also provides weather images of East Asian regions enclosing: Beijing, Chongqing, Hanoi, Ho Chi Minh, Singapore, Brunei, Shenzhen, Hong Kong, Manila, Shanghai, Taipei, Seoul, Osaka, Tokyo, and Sapporo. So, when
+<pre>
+query="give me an infrared weather image of hong kong"
+query="give me a visible weather image of tokyo"
+query="give me a radar reflectivity weather image of shanghai"
+</pre>
+The LLM translates user natural language queries to tool callings, getting
+<img width="1000" height="360" alt="infrared_ea" src="https://github.com/user-attachments/assets/55e97e1e-3481-46e2-95b3-97fd2ff5b1ff" />
+
+
+<img width="1000" height="360" alt="visible_ea" src="https://github.com/user-attachments/assets/93f350c8-c6cf-4fb7-8670-425c191dd321" />
 
 
 
 
+
+
+<img width="1000" height="360" alt="radar_ea" src="https://github.com/user-attachments/assets/40a8668c-fc9f-448b-803c-0aa999b3ada3" />
+
+![O-B0032-002 (2)](https://github.com/user-attachments/assets/78c9aa54-5fd2-4c68-a9fc-cf15fa922ed8)
+
+
+
+
+![O-B0032-001 (2)](https://github.com/user-attachments/assets/4935f342-14b0-42c0-a63f-e39d9217f9ea)
+
+
+
+
+
+
+
+<img width="720" height="600" alt="O-A0058-001" src="https://github.com/user-attachments/assets/8965d982-b2b4-4973-b6a0-a90c86b96c17" />
 
 
 
