@@ -107,7 +107,10 @@ query="give me a visible light weather image of taiwan"
 </pre>
 The chosen tool returns runtime environment compatible rendering of the image:
 
-<img width="1000" height="360" alt="visible_taiwan" src="https://github.com/user-attachments/assets/5adaf8ec-1735-47a4-8e1b-bcd1a0a83d3e" />
+
+
+
+<img width="1000" height="360" alt="visible_taiwan" src="https://github.com/user-attachments/assets/cf1ef447-4ec5-42f1-834d-070eac3c9183" />
 
 or
 
@@ -121,7 +124,11 @@ query="give me a radar reflectivity weather image of taiwan"
 </pre>
 The tool selected by a terminal-based LLM returns
 
-<img width="1000" height="360" alt="radar_taiwan" src="https://github.com/user-attachments/assets/4c92a559-a803-4afe-8f50-94f3cfa4050b" />
+
+
+
+<img width="1000" height="360" alt="radar_taiwan" src="https://github.com/user-attachments/assets/a658f7e2-48c6-48b7-9f39-019800abfcf0" />
+
 
 or, if the LLM runs in a browser interface,
 
@@ -139,17 +146,18 @@ query="give me a visible weather image of tokyo"
 query="give me a radar reflectivity weather image of shanghai"
 </pre>
 the LLM translates user natural language queries to tool callings, getting
-<img width="1000" height="360" alt="infrared_ea" src="https://github.com/user-attachments/assets/55e97e1e-3481-46e2-95b3-97fd2ff5b1ff" />
-
-
-<img width="1000" height="360" alt="visible_ea" src="https://github.com/user-attachments/assets/93f350c8-c6cf-4fb7-8670-425c191dd321" />
 
 
 
+<img width="1000" height="360" alt="infrared_ea" src="https://github.com/user-attachments/assets/ab06fa8f-de5d-4a3e-8592-9fc4c7315cd3" />
 
 
 
-<img width="1000" height="360" alt="radar_ea" src="https://github.com/user-attachments/assets/40a8668c-fc9f-448b-803c-0aa999b3ada3" />
+<img width="1000" height="360" alt="visible_ea" src="https://github.com/user-attachments/assets/7ab7d14c-044c-42cb-8fe8-a81744cd97f4" />
+
+
+<img width="1000" height="360" alt="radar_ea" src="https://github.com/user-attachments/assets/d6a19a8f-1da4-40b5-a41b-479eb17dd4d3" />
+
 
 ![O-B0032-002 (2)](https://github.com/user-attachments/assets/78c9aa54-5fd2-4c68-a9fc-cf15fa922ed8)
 
