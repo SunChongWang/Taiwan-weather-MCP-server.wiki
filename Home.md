@@ -160,4 +160,25 @@ The LLM translates user natural language queries to tool callings, getting
 
 
 
+## Available tools
+<pre>get_current_weather_conditions(location_name)</pre>: Get the current weather of the specified city/county in Taiwan. Valid city/county names include: 
+            宜蘭, 花蓮, 臺東, 澎湖, 金門, 連江,
+            臺北, 新北, 桃園, 臺中, 臺南, 高雄,
+            基隆, 新竹縣, 新竹市, 苗栗, 彰化, 南投,
+            雲林, 嘉義縣, 嘉義市, 屏東. Returns
+        a summary of the current weather conditions, including probability of precipitation, outdoor thermal comfort index, and max and min of temperature, of the specified city in Taiwan.
+<pre>get_weather_forecast(location_name, num_days)</pre> Get 3-day or 1-week weather forecast for the specified city/county in Taiwan. Valid city/county names include: 
+            宜蘭, 花蓮, 臺東, 澎湖, 金門, 連江,
+            臺北, 新北, 桃園, 臺中, 臺南, 高雄,
+            基隆, 新竹縣, 新竹市, 苗栗, 彰化, 南投,
+            雲林, 嘉義縣, 嘉義市, 屏東. Returns one of the following tables:
+
+        - A 3-day weather forecast table listing the predicted ranges of temperature, relative humidity, wind speed (Beaufort scale), and probability of precipitation of the specified city in Taiwan over the current and next 3 days.
+        - A 7-day weather forecast table listing the predicted temperature (avg, max, and min), relative humidity, wind speed (Beaufort scale), probability of precipitation, and UV index of the specified city in Taiwan over a 7-day period.
+<pre>get_current_weather_image(region, wavelength)</pre> Get the satellite weather image of Taiwan or East Asia. The imagery updates very 10 minutes. Returns
+        weather image in a preformatted style based on the runtime environment.
+
+        - If the tool is running in 'terminal' mode, the image is converted to colored ASCII characters and wrapped in a Markdown code block (using triple backticks) to preserve alignment and monospaced formatting.
+        - If running in 'browser' mode, the output is wrapped in HTML-safe base64-encoded <img> tags for direct rendering in web-based interfaces.
+        The LLM does not need to infer the runtime environment. Instead, it should display the output according to the provided format. The tool ensures the output is pre-formatted for the intended environment.
 
