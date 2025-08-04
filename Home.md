@@ -109,7 +109,12 @@ The chosen tool returns runtime environment compatible rendering of the image:
 
 
 
-<img width="1000" height="360" alt="visible_taiwan" src="https://github.com/user-attachments/assets/cf1ef447-4ec5-42f1-834d-070eac3c9183" />
+
+
+
+
+<img width="1000" height="360" alt="visible_taiwan" src="https://github.com/user-attachments/assets/a5f0c247-e01a-4a66-81cc-6e9e9b9b1909" />
+
 
 or
 
@@ -126,7 +131,10 @@ The tool selected by a terminal-based LLM returns
 
 
 
-<img width="1000" height="360" alt="radar_taiwan" src="https://github.com/user-attachments/assets/a658f7e2-48c6-48b7-9f39-019800abfcf0" />
+
+
+
+<img width="1000" height="360" alt="radar_taiwan" src="https://github.com/user-attachments/assets/c4d24672-0afb-4adb-9863-8f4e303e97f0" />
 
 
 or, if the LLM runs in a browser interface,
@@ -148,15 +156,15 @@ the LLM translates user natural language queries to tool callings, getting
 
 
 
-<img width="1000" height="360" alt="infrared_ea" src="https://github.com/user-attachments/assets/ab06fa8f-de5d-4a3e-8592-9fc4c7315cd3" />
+<img width="1000" height="360" alt="infrared_ea" src="https://github.com/user-attachments/assets/930d7261-e766-4308-87cc-6c432b4c11f8" />
 
 
 
-<img width="1000" height="360" alt="visible_ea" src="https://github.com/user-attachments/assets/7ab7d14c-044c-42cb-8fe8-a81744cd97f4" />
+<img width="1000" height="360" alt="visible_ea" src="https://github.com/user-attachments/assets/c0d03a48-0418-4882-a7d7-f4cb3327d557" />
 
 
-<img width="1000" height="360" alt="radar_ea" src="https://github.com/user-attachments/assets/d6a19a8f-1da4-40b5-a41b-479eb17dd4d3" />
 
+<img width="1000" height="360" alt="radar_ea" src="https://github.com/user-attachments/assets/53a7bab0-3039-4c80-80b8-d16be8e500ff" />
 
 ![O-B0032-002 (2)](https://github.com/user-attachments/assets/78c9aa54-5fd2-4c68-a9fc-cf15fa922ed8)
 
