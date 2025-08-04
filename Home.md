@@ -14,7 +14,7 @@ Config = {
 }</pre>
 where "your_local_file_directory" is the directory containing the downloaded source files, and "your_cwa_api_key" is the api key which can be obtained for free from a CWA account (https://opendata.cwa.gov.tw/userLogin). 
 ## Usage
-An example showing how a text-based MCP client connects to the server:
+An example demonstrating how a CLI-based MCP client connects to the server:
 <pre>
 import asyncio
 from langchain_community.chat_models import ChatOllama
@@ -27,7 +27,7 @@ llm = ChatOllama(model="qwen3:14b") # or other LLMs
 client = MultiServerMCPClient(Config) # the Config is defined above
 tools = asyncio.run(client.get_tools())
 
-# create an react agent that has access to the MCP tools
+# create a react agent that has access to the MCP tools
 agent = initialize_agent(
     tools, llm, agent=AgentType.STRUCTURED_CHAT_ZERO_SHOT_REACT_DESCRIPTION, verbose=True
 )
@@ -36,7 +36,7 @@ agent = initialize_agent(
 query = "what's the current weather in Taipei?"
 response = asyncio.run(agent.ainvoke(query))
 </pre>
-and the tool returns:
+`print(response)` to get:
 <pre>
 ```
 
@@ -185,8 +185,8 @@ the LLM translates user natural language queries to tool callings, getting
 
 
 
-## Available tools
-Taiwan Weather MCP Server has three tools:
+## Tools in Taiwan-weather-MCP-server
+Taiwan Weather MCP Server has 3 tools:
 * `get_current_weather_conditions(location_name)`: Get the current weather of the specified city/county in Taiwan. Twenty two location names are available: 
             宜蘭, 花蓮, 臺東, 澎湖, 金門, 連江,
             臺北, 新北, 桃園, 臺中, 臺南, 高雄,
