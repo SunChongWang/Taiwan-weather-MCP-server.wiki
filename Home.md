@@ -36,7 +36,7 @@ agent = initialize_agent(
 query = "what's the current weather in Taipei?"
 response = asyncio.run(agent.ainvoke(query))
 </pre>
-`print(response)` to get:
+The tool selected by the LLM returns:
 <pre>
 ```
 
@@ -182,8 +182,40 @@ the LLM translates user natural language queries to tool callings, getting
 
 <img width="720" height="600" alt="O-A0058-001" src="https://github.com/user-attachments/assets/8965d982-b2b4-4973-b6a0-a90c86b96c17" />
 
+## Remarks
+Note that tool outputs are fed to the LLM for a final response to the user query in almost all agentic AI frameworks, including react agents. This design is fine for readable text outputs as the LLM may further summarize or translate the tool output. However, the image output of our tool is either ANSI escape code or base64-encoded string, which most LLMs were not trained on. Feeding such strings to the LLM for a final response is counterproductive. A workaround is for the agentic workflow to skip the last step, returning tool output directly to the user. An implementation of such a workflow is shown below.
+<pre>
+import asyncio
+from langchain_ollama import ChatOllama
+from langchain_mcp_adapters.client import MultiServerMCPClient
 
+myConfig = {
+        "cwa": {
+                 "command": "python",
+                 "args": ["d://Python//MCP//CWA//server.py","--ui_mode","terminal"],
+                 "transport": "stdio",
+                 "env": {
+                    "CWA_API_KEY": "CWA-8CC77719-BE14-4DBD-BAB6-758F9F44F10A"
+                 }
+        }
+}
+client = MultiServerMCPClient(Config)
+tools = asyncio.run(client.get_tools())
 
+llm = ChatOllama(model='qwen3:14b')
+llm_with_tools = llm.bind_tools(tools)
+
+get_tool = lambda msg, tools: next((tool for tool in tools if tool.name == msg.tool_calls[0]['name']), None)
+
+query="give me an infrared weather image of taiwan"
+ai_msg = llm_with_tools.invoke(query)
+
+selected_tool = get_tool(ai_msg, tools)
+
+print(asyncio.run(selected_tool.ainvoke(ai_msg.tool_calls[0])).content)
+
+</pre>
+That's it!
 
 ## Tools in Taiwan-weather-MCP-server
 Taiwan Weather MCP Server has 3 tools:
