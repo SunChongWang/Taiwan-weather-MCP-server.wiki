@@ -1,6 +1,6 @@
 # Taiwan-weather-MCP-server
 The server retrieves and transforms the raw weather data from the CWA to the agent calling the tools. 
-## Deployment
+## Settings
 <pre>
 Config = {
         "cwa": {
@@ -14,6 +14,7 @@ Config = {
 }</pre>
 where "your_local_file_directory" is the directory containing the downloaded source files, and "your_cwa_api_key" is the api key which can be obtained for free from a CWA account (https://opendata.cwa.gov.tw/userLogin). 
 ## Usage
+An example showing how a text-based MCP client connects to the server:
 <pre>
 import asyncio
 from langchain_community.chat_models import ChatOllama
