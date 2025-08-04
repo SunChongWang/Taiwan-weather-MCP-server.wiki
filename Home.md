@@ -1,6 +1,6 @@
 # Taiwan-weather-MCP-server
 The server retrieves and transforms the raw weather data from the CWA to the agent calling the tools. 
-## Installation
+## Deployment
 <pre>
 Config = {
         "cwa": {
@@ -12,10 +12,9 @@ Config = {
                  }
         }
 }</pre>
-where "your_local_file_directory" is the directory containing the downloaded source files, and "your_cwa_api_key" is the api key which can be obtained for free with a CWA account (https://opendata.cwa.gov.tw/userLogin). 
+where "your_local_file_directory" is the directory containing the downloaded source files, and "your_cwa_api_key" is the api key which can be obtained for free from a CWA account (https://opendata.cwa.gov.tw/userLogin). 
 ## Usage
 <pre>
-
 import asyncio
 from langchain_community.chat_models import ChatOllama
 from langchain_mcp_adapters.client import MultiServerMCPClient
@@ -24,10 +23,10 @@ from langchain.agents import AgentType, initialize_agent
 llm = ChatOllama(model="qwen3:14b") # or other LLMs
 
 # load the MCP tools
-client = MultiServerMCPClient(Config) 
+client = MultiServerMCPClient(Config) # the Config is defined above
 tools = asyncio.run(client.get_tools())
 
-# create an react agent that have access to the MCP tools
+# create an react agent that has access to the MCP tools
 agent = initialize_agent(
     tools, llm, agent=AgentType.STRUCTURED_CHAT_ZERO_SHOT_REACT_DESCRIPTION, verbose=True
 )
@@ -90,13 +89,13 @@ query="give me an infrared weather image of taiwan"
 </pre>
 We get a colored ASCII rendering of the infrared satellite image of Taiwan on the terminal:
 <img width="1000" height="360" alt="infrared_taiwan" src="https://github.com/user-attachments/assets/56ef34a4-434f-440c-b7c1-737f8d4ee9db" />
-If the LLM is browser-based and the MCP server is deployed for such a runtime environment through the --ui_mode browser, then the tool outputs a based64 encoded image string of:
+If the LLM is browser-based and the MCP server is deployed for such a runtime environment through the `--ui_mode browser`, then the tool outputs a based64 encoded image string of:
 
 
 
 ![O-C0042-002 (2)](https://github.com/user-attachments/assets/1dc605df-284d-4585-917c-eaa849e5f075)
 
-Note the digits in the ASCII rendering measure the 'whiteness' of the image. The higher the number, the cloudier the area.
+Note the Arabic numerals in the ASCII rendering represent the 'whiteness' of the image - The larger the number, the cloudier the area.
 <pre>
 query="give me a visible light weather image of taiwan"
 </pre>
@@ -118,12 +117,12 @@ The tool selected by a terminal-based LLM returns
 
 <img width="1000" height="360" alt="radar_taiwan" src="https://github.com/user-attachments/assets/4c92a559-a803-4afe-8f50-94f3cfa4050b" />
 
-or 
+or, if the LLM runs in a browser interface,
 
 <img width="720" height="600" alt="O-A0058-003 (1)" src="https://github.com/user-attachments/assets/ca1cb5d2-f644-4c95-8633-b4435a861736" />
 
-if the LLM runs in a browser interface.
-CWA also provides weather images of East Asian regions enclosing: Beijing, Chongqing, Hanoi, Ho Chi Minh, Singapore, Brunei, Shenzhen, Hong Kong, Manila, Shanghai, Taipei, Seoul, Osaka, Tokyo, and Sapporo. So, when
+
+The CWA also provides weather images of East Asian regions enclosing: Beijing, Chongqing, Hanoi, Ho Chi Minh, Singapore, Brunei, Shenzhen, Hong Kong, Manila, Shanghai, Taipei, Seoul, Osaka, Tokyo, and Sapporo. So, when
 <pre>
 query="give me an infrared weather image of hong kong"
 </pre>
@@ -133,7 +132,7 @@ query="give me a visible weather image of tokyo"
 <pre>
 query="give me a radar reflectivity weather image of shanghai"
 </pre>
-The LLM translates user natural language queries to tool callings, getting
+the LLM translates user natural language queries to tool callings, getting
 <img width="1000" height="360" alt="infrared_ea" src="https://github.com/user-attachments/assets/55e97e1e-3481-46e2-95b3-97fd2ff5b1ff" />
 
 
@@ -166,7 +165,7 @@ The LLM translates user natural language queries to tool callings, getting
 
 ## Available tools
 Taiwan Weather MCP Server has three tools:
-* `get_current_weather_conditions(location_name)`: Get the current weather of the specified city/county in Taiwan. Valid location names include: 
+* `get_current_weather_conditions(location_name)`: Get the current weather of the specified city/county in Taiwan. Twenty two location names are available: 
             宜蘭, 花蓮, 臺東, 澎湖, 金門, 連江,
             臺北, 新北, 桃園, 臺中, 臺南, 高雄,
             基隆, 新竹縣, 新竹市, 苗栗, 彰化, 南投,
@@ -179,7 +178,7 @@ Taiwan Weather MCP Server has three tools:
             基隆, 新竹縣, 新竹市, 苗栗, 彰化, 南投,
             雲林, 嘉義縣, 嘉義市, 屏東. Returns one of the following tables:
 
-        >  A 3-day weather forecast table listing the predicted ranges of temperature, relative humidity, wind speed (Beaufort scale), and probability of precipitation of the specified city in Taiwan over the current and next 3 days.
+        > A 3-day weather forecast table listing the predicted ranges of temperature, relative humidity, wind speed (Beaufort scale), and probability of precipitation of the specified city in Taiwan over the current and next 3 days.
         > A 7-day weather forecast table listing the predicted temperature (avg, max, and min), relative humidity, wind speed (Beaufort scale), probability of precipitation, and UV index of the specified city in Taiwan over a 7-day period.
 
 * `get_current_weather_image(region, wavelength)`: Get the satellite weather image of Taiwan or East Asia. The imagery updates very 10 minutes. Returns
