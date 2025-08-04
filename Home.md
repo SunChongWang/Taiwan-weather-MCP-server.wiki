@@ -190,4 +190,10 @@ Taiwan Weather MCP Server has three tools:
 
 ## System requirements
 
-python=3.13.2, pillow=11.0.0, requests=2.32.3, pandas=2.2.3, matplotlib=3.10.3, tabulate=0.9.0, mcp=1.10.1
+* python=3.13.2 
+* pillow=11.0.0 
+* requests=2.32.3
+* pandas=2.2.3
+* matplotlib=3.10.3
+* tabulate=0.9.0
+* mcp=1.10.1
