@@ -183,7 +183,7 @@ the LLM translates user natural language queries to tool callings, getting
 <img width="720" height="600" alt="O-A0058-001" src="https://github.com/user-attachments/assets/8965d982-b2b4-4973-b6a0-a90c86b96c17" />
 
 ## Remarks
-Note that tool outputs are fed to the LLM for a final response to the user query in almost all agentic AI frameworks, including react agents. This design is fine for readable text outputs as the LLM may further summarize or translate the tool output. However, the image output of our tool is either ANSI escape code or base64-encoded string, which most LLMs were not trained on. Feeding such strings to the LLM for a final response is counterproductive. A workaround is for the agentic workflow to skip the last step, returning tool output directly to the user. An implementation of such a workflow is shown below.
+Note that tool outputs are fed to the LLM for a final response to the user query in almost all agentic AI frameworks, including react agents. This design is fine for readable text outputs as the LLM may further summarize or translate the tool output. However, the image output of our tool is either ANSI escape code or base64-encoded string, which most LLMs were not trained on. Feeding such strings to the LLM for a final response is counterproductive. A workaround is for the agentic workflow to skip the last step, returning tool output directly to the user. An implementation of such a workflow is shown below:
 <pre>
 import asyncio
 from langchain_ollama import ChatOllama
@@ -195,25 +195,33 @@ myConfig = {
                  "args": ["d://Python//MCP//CWA//server.py","--ui_mode","terminal"],
                  "transport": "stdio",
                  "env": {
-                    "CWA_API_KEY": "CWA-8CC77719-BE14-4DBD-BAB6-758F9F44F10A"
+                    "CWA_API_KEY": "CWA-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
                  }
         }
 }
 client = MultiServerMCPClient(Config)
 tools = asyncio.run(client.get_tools())
 
-llm = ChatOllama(model='qwen3:14b')
+llm = ChatOllama(model='qwen3:14b') # or other LLMs
 llm_with_tools = llm.bind_tools(tools)
 
+# A utility to get the selected tool
 get_tool = lambda msg, tools: next((tool for tool in tools if tool.name == msg.tool_calls[0]['name']), None)
 
+# user query
 query="give me an infrared weather image of taiwan"
-ai_msg = llm_with_tools.invoke(query)
 
+ai_msg = llm_with_tools.invoke(query) # LLM decides which tool to call
 selected_tool = get_tool(ai_msg, tools)
 
-print(asyncio.run(selected_tool.ainvoke(ai_msg.tool_calls[0])).content)
+# calling the tool 
+result = asyncio.run(selected_tool.ainvoke(ai_msg.tool_calls[0])).content
 
+# print out the result
+print(result)
+
+# stop here without feeding the result to LLM
+# response = llm_with_tools.invoke(result)
 </pre>
 That's it!
 
