@@ -161,7 +161,8 @@ The LLM translates user natural language queries to tool callings, getting
 
 
 ## Available tools
-<pre>get_current_weather_conditions(location_name)</pre>: Get the current weather of the specified city/county in Taiwan. Valid city/county names include: 
+Taiwan Weather MCP Server has three tools:
+* `get_current_weather_conditions(location_name)`: Get the current weather of the specified city/county in Taiwan. Valid city/county names include: 
             宜蘭, 花蓮, 臺東, 澎湖, 金門, 連江,
             臺北, 新北, 桃園, 臺中, 臺南, 高雄,
             基隆, 新竹縣, 新竹市, 苗栗, 彰化, 南投,
