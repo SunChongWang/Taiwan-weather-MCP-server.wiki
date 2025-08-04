@@ -88,7 +88,13 @@ The selected tool outputs:
 query="give me an infrared weather image of taiwan"
 </pre>
 We get a colored ASCII rendering of the infrared satellite image of Taiwan on the terminal:
-<img width="1000" height="360" alt="infrared_taiwan" src="https://github.com/user-attachments/assets/56ef34a4-434f-440c-b7c1-737f8d4ee9db" />
+
+
+<img width="1000" height="360" alt="infrared_taiwan" src="https://github.com/user-attachments/assets/08cef37f-ccaa-400c-9c86-77dce5b8456c" />
+
+
+
+
 If the LLM is browser-based and the MCP server is deployed for such a runtime environment through the `--ui_mode browser` in the Config, then the tool outputs a based64 encoded image string of:
 
 
