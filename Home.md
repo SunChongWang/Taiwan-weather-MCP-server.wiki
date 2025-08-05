@@ -212,7 +212,7 @@ print(result)
 # stop here without feeding the result back to LLM
 # response = llm_with_tools.invoke(result)
 </pre>
-Refer to langchain how to for a basic agent workflow https://python.langchain.com/docs/how_to/tool_results_pass_to_model/.
+Refer to langchain How To for a basic agent workflow https://python.langchain.com/docs/how_to/tool_results_pass_to_model/.
 
 ## Tools in Taiwan-weather-MCP-server
 Taiwan Weather MCP Server has 3 tools:
@@ -220,19 +220,19 @@ Taiwan Weather MCP Server has 3 tools:
             宜蘭, 花蓮, 臺東, 澎湖, 金門, 連江,
             臺北, 新北, 桃園, 臺中, 臺南, 高雄,
             基隆, 新竹縣, 新竹市, 苗栗, 彰化, 南投,
-            雲林, 嘉義縣, 嘉義市, 屏東. <br>Returns
+            雲林, 嘉義縣, 嘉義市, 屏東. <br><br>Returns
         a summary of the current weather conditions, including probability of precipitation, outdoor thermal comfort index, and max and min of temperature, of the specified city in Taiwan.
 
 * `get_weather_forecast(location_name, num_days)`: Get 3-day or 1-week weather forecast for the specified city/county in Taiwan. Valid location names include: 
             宜蘭, 花蓮, 臺東, 澎湖, 金門, 連江,
             臺北, 新北, 桃園, 臺中, 臺南, 高雄,
             基隆, 新竹縣, 新竹市, 苗栗, 彰化, 南投,
-            雲林, 嘉義縣, 嘉義市, 屏東. <br>Returns one of the following tables:
+            雲林, 嘉義縣, 嘉義市, 屏東. <br><br>Returns one of the following tables:
 
         > A 3-day weather forecast table listing the predicted ranges of temperature, relative humidity, wind speed (Beaufort scale), and probability of precipitation of the specified city in Taiwan over the current and next 3 days.
         > A 7-day weather forecast table listing the predicted temperature (avg, max, and min), relative humidity, wind speed (Beaufort scale), probability of precipitation, and UV index of the specified city in Taiwan over a 7-day period.
 
-* `get_current_weather_image(region, wavelength)`: Get the satellite weather image of Taiwan or East Asia. The imagery updates very 10 minutes. <br>Returns
+* `get_current_weather_image(region, wavelength)`: Get the satellite weather image of Taiwan or East Asia. The imagery updates very 10 minutes. <br><br>Returns
         weather image in a preformatted style based on the runtime environment.
 
         > If the tool is running in 'terminal' mode, the image is converted to colored ASCII characters and wrapped in a Markdown code block (using triple backticks) to preserve alignment and monospaced formatting.
