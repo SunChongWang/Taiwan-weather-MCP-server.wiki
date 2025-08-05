@@ -131,7 +131,7 @@ or, if the LLM runs in a web interface,
 
 <img width="720" height="600" alt="O-A0058-003 (1)" src="https://github.com/user-attachments/assets/ca1cb5d2-f644-4c95-8633-b4435a861736" />
 
-
+In the case of radar reflectivity image, the Arabic numerals in the ASCII rendering represent 'brightness' of the original RGB image. <br>
 The CWA also provides weather images of East Asian regions encompassing: Beijing, Chongqing, Hanoi, Ho Chi Minh, Singapore, Brunei, Shenzhen, Hong Kong, Manila, Shanghai, Taipei, Seoul, Osaka, Tokyo, and Sapporo. So, when
 <pre>
 query="give me an infrared weather image of hong kong"
@@ -247,6 +247,6 @@ Taiwan Weather MCP Server has 3 tools:
 * requests=2.32.3
 * pandas=2.2.3
 * tabulate=0.9.0
-* matplotlib=3.10.3
 * pillow=11.0.0 
+* matplotlib=3.10.3
 
