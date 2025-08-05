@@ -1,5 +1,5 @@
 # Taiwan-weather-MCP-server
-The server retrieves and transforms the raw weather data from the CWA to the agent calling the tools. 
+The server retrieves and transforms the raw weather data from the CWA to the agent that calls the tools. 
 ## Settings
 <pre>
 Config = {
@@ -12,7 +12,7 @@ Config = {
                  }
         }
 }</pre>
-where "your_local_file_directory" is the directory containing the downloaded source files, and "your_cwa_api_key" is the api key which can be obtained for free from a CWA account (https://opendata.cwa.gov.tw/userLogin). 
+
 ## Usage
 An example demonstrating how a CLI-based MCP client connects to the server:
 <pre>
@@ -101,17 +101,11 @@ If the LLM is browser-based and the MCP server is deployed for such a runtime en
 
 ![O-C0042-002 (2)](https://github.com/user-attachments/assets/1dc605df-284d-4585-917c-eaa849e5f075)
 
-Note the Arabic numerals in the ASCII rendering represent the 'whiteness' of the image - The larger the number, the cloudier the area.
+Note the Arabic numerals in the ASCII rendering represent 'whiteness' of the image - The larger the number, the cloudier the area.
 <pre>
 query="give me a visible light weather image of taiwan"
 </pre>
 The chosen tool returns runtime environment compatible rendering of the image:
-
-
-
-
-
-
 
 
 <img width="1000" height="360" alt="visible_taiwan" src="https://github.com/user-attachments/assets/a5f0c247-e01a-4a66-81cc-6e9e9b9b1909" />
@@ -127,23 +121,18 @@ or
 <pre>
 query="give me a radar reflectivity weather image of taiwan"
 </pre>
-The tool selected by a terminal-based LLM returns
-
-
-
-
-
+The tool selected by the terminal-based LLM returns
 
 
 <img width="1000" height="360" alt="radar_taiwan" src="https://github.com/user-attachments/assets/c4d24672-0afb-4adb-9863-8f4e303e97f0" />
 
 
-or, if the LLM runs in a browser interface,
+or, if the LLM runs in a web interface,
 
 <img width="720" height="600" alt="O-A0058-003 (1)" src="https://github.com/user-attachments/assets/ca1cb5d2-f644-4c95-8633-b4435a861736" />
 
 
-The CWA also provides weather images of East Asian regions enclosing: Beijing, Chongqing, Hanoi, Ho Chi Minh, Singapore, Brunei, Shenzhen, Hong Kong, Manila, Shanghai, Taipei, Seoul, Osaka, Tokyo, and Sapporo. So, when
+The CWA also provides weather images of East Asian regions encompassing: Beijing, Chongqing, Hanoi, Ho Chi Minh, Singapore, Brunei, Shenzhen, Hong Kong, Manila, Shanghai, Taipei, Seoul, Osaka, Tokyo, and Sapporo. So, when
 <pre>
 query="give me an infrared weather image of hong kong"
 </pre>
@@ -183,7 +172,7 @@ the LLM translates user natural language queries to tool callings, getting
 <img width="720" height="600" alt="O-A0058-001" src="https://github.com/user-attachments/assets/8965d982-b2b4-4973-b6a0-a90c86b96c17" />
 
 ## Remarks
-Note that tool outputs are fed to the LLM for a final response to the user query in almost all agentic AI frameworks, including react agents. This design is fine for readable text outputs as the LLM may further summarize or translate the tool output. However, the image output of our tool is either ANSI escape code or base64-encoded string, which most LLMs were not trained on. Feeding such strings to the LLM for a final response is counterproductive. A workaround is for the agentic workflow to skip the last step, returning tool output directly to the user. An implementation of such a workflow is shown below:
+Note that tool outputs are fed to the LLM for a final response to the user query in almost all agentic AI frameworks, including react agents. This design is OK for readable text outputs as the LLM may further summarize or translate the tool output. However, the image output of our tool is either ANSI escape code or base64-encoded string, which most LLMs were not trained on. Feeding such strings to the LLM for a final response is not productive. A workaround is for the agentic workflow to skip the last step, returning tool output directly to the user. An implementation of such a workflow is shown below:
 <pre>
 import asyncio
 from langchain_ollama import ChatOllama
@@ -199,31 +188,31 @@ myConfig = {
                  }
         }
 }
-client = MultiServerMCPClient(Config)
+client = MultiServerMCPClient(myConfig)
 tools = asyncio.run(client.get_tools())
 
 llm = ChatOllama(model='qwen3:14b') # or other LLMs
-llm_with_tools = llm.bind_tools(tools)
+llm_with_tools = llm.bind_tools(tools) # A tool calling agent
 
-# A utility to get the selected tool
+# a utility to get the tool selected by the LLM in response to user query
 get_tool = lambda msg, tools: next((tool for tool in tools if tool.name == msg.tool_calls[0]['name']), None)
 
 # user query
 query="give me an infrared weather image of taiwan"
 
 ai_msg = llm_with_tools.invoke(query) # LLM decides which tool to call
-selected_tool = get_tool(ai_msg, tools)
+selected_tool = get_tool(ai_msg, tools) # identify the tool among the tools
 
-# calling the tool 
+# call the tool 
 result = asyncio.run(selected_tool.ainvoke(ai_msg.tool_calls[0])).content
 
 # print out the result
 print(result)
 
-# stop here without feeding the result to LLM
+# stop here without feeding the result back to LLM
 # response = llm_with_tools.invoke(result)
 </pre>
-That's it!
+
 
 ## Tools in Taiwan-weather-MCP-server
 Taiwan Weather MCP Server has 3 tools:
@@ -251,11 +240,13 @@ Taiwan Weather MCP Server has 3 tools:
         > The LLM does not need to infer the runtime environment. Instead, it should display the output according to the provided format. The tool ensures the output is pre-formatted for the intended environment.
 
 ## System requirements
+* CWA API Key, which can be obtained from a free CWA account (https://opendata.cwa.gov.tw/userLogin)
 
 * python=3.13.2 
-* pillow=11.0.0 
+* mcp=1.10.1
 * requests=2.32.3
 * pandas=2.2.3
-* matplotlib=3.10.3
 * tabulate=0.9.0
-* mcp=1.10.1
+* matplotlib=3.10.3
+* pillow=11.0.0 
+
